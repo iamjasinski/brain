@@ -1,5 +1,7 @@
 # Brand Assets
 
+The app icon is `AppIcon.icon` (Icon Composer). `scripts/generate-brain-icon.sh` compiles it into `Assets.car` and `OpenIsland.icns`, which the bundle scripts ship. The rest of this file describes the upstream artwork, which Brain no longer uses.
+
 This directory contains the current `Scout` mascot icon assets for macOS app packaging and internal product surfaces.
 
 Structure:

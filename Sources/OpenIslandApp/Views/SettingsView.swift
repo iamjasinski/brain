@@ -77,7 +77,7 @@ enum SettingsSection: String, CaseIterable {
         switch self {
         case .system:   lang.t("settings.section.system")
         case .advanced: lang.t("settings.section.advanced")
-        case .app:      "Open Island"
+        case .app:      "Brain"
         }
     }
 
@@ -351,18 +351,20 @@ struct AboutSettingsPane: View {
             Divider()
 
             Form {
-                Section {
-                    aboutActionRow(
-                        title: lang.t("settings.about.checkForUpdates"),
-                        systemImage: "arrow.triangle.2.circlepath",
-                        tint: primaryInk,
-                        action: {
-                            model.updateChecker.checkForUpdates()
-                        }
-                    )
-                    .disabled(!model.updateChecker.canCheckForUpdates)
-                    .opacity(model.updateChecker.canCheckForUpdates ? 1 : 0.55)
-                    .accessibilityIdentifier("settings.about.checkForUpdates")
+                if UpdateChecker.isAvailable {
+                    Section {
+                        aboutActionRow(
+                            title: lang.t("settings.about.checkForUpdates"),
+                            systemImage: "arrow.triangle.2.circlepath",
+                            tint: primaryInk,
+                            action: {
+                                model.updateChecker.checkForUpdates()
+                            }
+                        )
+                        .disabled(!model.updateChecker.canCheckForUpdates)
+                        .opacity(model.updateChecker.canCheckForUpdates ? 1 : 0.55)
+                        .accessibilityIdentifier("settings.about.checkForUpdates")
+                    }
                 }
 
                 Section {
@@ -494,7 +496,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove the Open Island plugin from ~/.config/opencode/plugins/.")
+                    Text("This will remove the Brain plugin from ~/.config/opencode/plugins/.")
                 }
 
                 hookRow(
@@ -511,7 +513,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.qoder/settings.json.")
+                    Text("This will remove Brain hooks from ~/.qoder/settings.json.")
                 }
 
                 hookRow(
@@ -528,7 +530,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.qwen/settings.json.")
+                    Text("This will remove Brain hooks from ~/.qwen/settings.json.")
                 }
 
                 hookRow(
@@ -545,7 +547,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.factory/settings.json.")
+                    Text("This will remove Brain hooks from ~/.factory/settings.json.")
                 }
 
                 hookRow(
@@ -562,7 +564,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.codebuddy/settings.json.")
+                    Text("This will remove Brain hooks from ~/.codebuddy/settings.json.")
                 }
 
                 hookRow(
@@ -580,7 +582,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove the Open Island hooks from ~/.cursor/hooks.json.")
+                    Text("This will remove the Brain hooks from ~/.cursor/hooks.json.")
                 }
 
                 hookRow(
@@ -597,7 +599,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.gemini/settings.json.")
+                    Text("This will remove Brain hooks from ~/.gemini/settings.json.")
                 }
 
                 hookRow(
@@ -616,7 +618,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island's managed hook from ~/.gemini/config/hooks.json.")
+                    Text("This will remove Brain's managed hook from ~/.gemini/config/hooks.json.")
                 }
 
                 hookRow(
@@ -633,7 +635,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.kimi/config.toml.")
+                    Text("This will remove Brain hooks from ~/.kimi/config.toml.")
                 }
 
                 hookRow(
@@ -651,7 +653,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.grok/hooks/open-island.json.")
+                    Text("This will remove Brain hooks from ~/.grok/hooks/open-island.json.")
                 }
 
                 hookRow(
@@ -668,7 +670,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.zcode/cli/config.json.")
+                    Text("This will remove Brain hooks from ~/.zcode/cli/config.json.")
                 }
 
                 hookRow(
@@ -686,7 +688,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove the Open Island extension from ~/.pi/agent/extensions/.")
+                    Text("This will remove the Brain extension from ~/.pi/agent/extensions/.")
                 }
 
                 hookRow(
@@ -704,7 +706,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove the Open Island extension from ~/.omp/agent/extensions/.")
+                    Text("This will remove the Brain extension from ~/.omp/agent/extensions/.")
                 }
 
                 hookRow(
@@ -721,7 +723,7 @@ struct SetupSettingsPane: View {
                     }
                     Button(lang.t("settings.general.cancel"), role: .cancel) {}
                 } message: {
-                    Text("This will remove Open Island hooks from ~/.hermes/config.yaml.")
+                    Text("This will remove Brain hooks from ~/.hermes/config.yaml.")
                 }
             }
 
@@ -1253,7 +1255,7 @@ struct RemoteConnectionSection: View {
                 remoteSetupStep(
                     number: "1",
                     title: "Deploy hooks to remote server",
-                    description: "Run from the Open Island repo directory:",
+                    description: "Run from the Brain repo directory:",
                     command: setupCommand
                 )
 

@@ -12,6 +12,9 @@ import Sparkle
 final class UpdateChecker: NSObject {
     static let releasesURL = URL(string: "https://github.com/Octane0411/open-vibe-island/releases")!
 
+    /// Brain ships without a Sparkle feed: upstream's would replace it with Open Island.
+    static let isAvailable = Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil
+
     private(set) var canCheckForUpdates = false
     private(set) var hasUpdate = false
     private(set) var latestVersion: String?
@@ -42,6 +45,10 @@ final class UpdateChecker: NSObject {
         print("[UpdateChecker] skipped in DEBUG build")
         return
         #else
+        guard Self.isAvailable else {
+            return
+        }
+
         let updater = updaterController.updater
         updater.automaticallyChecksForUpdates = true
         updater.updateCheckInterval = 60 * 60 // 1 hour

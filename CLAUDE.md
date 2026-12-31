@@ -2,7 +2,7 @@
 
 ## Project
 
-Open Island — native macOS companion for AI coding agents. Sits in the notch / top bar, monitors local sessions, surfaces permission and question events, and jumps back to the right terminal/IDE. Local-first, no server.
+Brain — a fork of [Open Island](https://github.com/Octane0411/open-vibe-island) — native macOS companion for AI coding agents. Sits in the notch / top bar, monitors local sessions, surfaces permission and question events, and jumps back to the right terminal/IDE. Local-first, no server.
 
 - **Target product** (closed-source baseline): https://vibeisland.app/
 - **OSS reference** (design ideas only, not a spec): https://github.com/farouqaldori/claude-island
@@ -31,9 +31,9 @@ swift build -c release --product OpenIslandHooks
 
 For Xcode: open `Package.swift`.
 
-## Dev app (Open Island Dev.app)
+## Dev app (Brain Dev.app)
 
-`~/Applications/Open Island Dev.app` is a wrapper around the repo build, not a separate product.
+`~/Applications/Brain Dev.app` is a wrapper around the repo build, not a separate product.
 
 - **Launch**: `zsh scripts/launch-dev-app.sh` — never just `open -na`, the bundle goes stale.
 - **One-time signing**: `zsh scripts/setup-dev-signing.sh` — without this every rebuild changes cdhash and silently invalidates TCC grants (Accessibility, Automation). Required for any AX-touching feature (precision jump, keystroke/menu injection).

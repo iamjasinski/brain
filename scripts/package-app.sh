@@ -8,8 +8,8 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
 fi
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
-app_name="${OPEN_ISLAND_APP_NAME:-Open Island}"
-bundle_identifier="${OPEN_ISLAND_BUNDLE_ID:-app.openisland.dev}"
+app_name="${OPEN_ISLAND_APP_NAME:-Brain}"
+bundle_identifier="${OPEN_ISLAND_BUNDLE_ID:-dev.brain.island}"
 version="${OPEN_ISLAND_VERSION:-0.1.0}"
 build_number="${OPEN_ISLAND_BUILD_NUMBER:-$(git -C "$repo_root" rev-list --count HEAD 2>/dev/null || echo 1)}"
 package_root="${OPEN_ISLAND_PACKAGE_ROOT:-$repo_root/output/package}"
@@ -19,7 +19,7 @@ dmg_path="${OPEN_ISLAND_DMG_PATH:-$package_root/$app_name.dmg}"
 signing_identity="${OPEN_ISLAND_SIGN_IDENTITY:-}"
 notary_profile="${OPEN_ISLAND_NOTARY_PROFILE:-}"
 
-brand_script="$repo_root/scripts/generate_brand_icons.py"
+brand_script="$repo_root/scripts/generate-brain-icon.sh"
 dmg_bg_script="$repo_root/scripts/generate_dmg_background.py"
 entitlements_path="$repo_root/config/packaging/OpenIslandApp.entitlements"
 
@@ -39,6 +39,7 @@ app_binary="$build_bin_dir/OpenIslandApp"
 hooks_binary="$build_bin_dir/OpenIslandHooks"
 setup_binary="$build_bin_dir/OpenIslandSetup"
 brand_icon="$repo_root/Assets/Brand/OpenIsland.icns"
+brand_catalog="$repo_root/Assets/Brand/Assets.car"
 
 # Package the committed brand assets instead of re-rendering them: the icon
 # generator rewrites tracked PNGs whenever the local Pillow encodes them
@@ -46,12 +47,12 @@ brand_icon="$repo_root/Assets/Brand/OpenIsland.icns"
 # has (see scripts/launch-dev-app.sh). Opt in when the brand source changed.
 dmg_background="$repo_root/Assets/Brand/dmg-background.png"
 if [[ "${OPEN_ISLAND_REGENERATE_BRAND_ASSETS:-false}" == "true" ]]; then
-    python3 "$brand_script"
+    zsh "$brand_script"
     python3 "$dmg_bg_script"
 else
-    for asset in "$brand_icon" "$dmg_background"; do
+    for asset in "$brand_icon" "$brand_catalog" "$dmg_background"; do
         if [[ ! -f "$asset" ]]; then
-            echo "Missing $asset — run scripts/generate_brand_icons.py and scripts/generate_dmg_background.py, or set OPEN_ISLAND_REGENERATE_BRAND_ASSETS=true" >&2
+            echo "Missing $asset — run scripts/generate-brain-icon.sh and scripts/generate_dmg_background.py, or set OPEN_ISLAND_REGENERATE_BRAND_ASSETS=true" >&2
             exit 1
         fi
     done
@@ -64,6 +65,7 @@ cp "$app_binary" "$bundle_dir/Contents/MacOS/OpenIslandApp"
 cp "$hooks_binary" "$bundle_dir/Contents/Helpers/OpenIslandHooks"
 cp "$setup_binary" "$bundle_dir/Contents/Helpers/OpenIslandSetup"
 cp "$brand_icon" "$bundle_dir/Contents/Resources/OpenIsland.icns"
+cp "$brand_catalog" "$bundle_dir/Contents/Resources/Assets.car"
 
 # Copy Sparkle.framework for auto-update support.
 sparkle_framework="$repo_root/.build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework"
@@ -104,6 +106,8 @@ cat > "$bundle_dir/Contents/Info.plist" <<EOF
     <string>OpenIslandApp</string>
     <key>CFBundleIconFile</key>
     <string>OpenIsland</string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>$bundle_identifier</string>
     <key>CFBundleInfoDictionaryVersion</key>
@@ -119,15 +123,11 @@ cat > "$bundle_dir/Contents/Info.plist" <<EOF
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Open Island needs automation access to focus Terminal and iTerm sessions for jump-back.</string>
+    <string>Brain needs automation access to focus Terminal and iTerm sessions for jump-back.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
-    <key>SUFeedURL</key>
-    <string>https://raw.githubusercontent.com/Octane0411/open-vibe-island/main/appcast.xml</string>
-    <key>SUPublicEDKey</key>
-    <string>${OPEN_ISLAND_EDDSA_PUBLIC_KEY:-3IF8txq9RRNanzE2FNhyGRcwhslTucCcJHpTkpxcgBQ=}</string>
 </dict>
 </plist>
 EOF
@@ -238,6 +238,12 @@ if [[ -n "$signing_identity" && -n "$notary_profile" ]]; then
 fi
 
 # --- Styled DMG creation ---
+if ! command -v create-dmg >/dev/null; then
+    echo "Bundle: $bundle_dir"
+    echo "Skipped the DMG: create-dmg is not installed."
+    exit 0
+fi
+
 dmg_bg="$repo_root/Assets/Brand/dmg-background@2x.png"
 
 create-dmg \

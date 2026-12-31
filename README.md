@@ -2,7 +2,11 @@
   <img src="docs/images/readme-banner.svg" alt="Open Island - agents in your menu bar" width="760">
 </p>
 
-<h1 align="center">Open Island</h1>
+<h1 align="center">Brain</h1>
+
+Brain is a fork of [Open Island](https://github.com/Octane0411/open-vibe-island) with its own name and icon. Modules, hook commands and data folders keep their Open Island names, so upstream changes still merge and existing hooks keep working.
+
+Build it with `zsh scripts/package-app.sh`, then copy `output/package/Brain.app` to `/Applications`. It has no auto-update: pull and rebuild instead. The rest of this page is the upstream README.
 
 <p align="center">
   <strong>Why pay for a closed-source app just to monitor your coding agents?</strong>
