@@ -621,7 +621,10 @@ public extension AgentSession {
     }
 
     var currentToolName: String? {
-        codexMetadata?.currentTool ?? claudeMetadata?.currentTool ?? openCodeMetadata?.currentTool ?? cursorMetadata?.currentTool ?? piMetadata?.currentTool ?? antigravityMetadata?.currentTool
+        if let tool = codexMetadata?.currentTool ?? claudeMetadata?.currentTool ?? openCodeMetadata?.currentTool {
+            return tool
+        }
+        return cursorMetadata?.currentTool ?? piMetadata?.currentTool ?? antigravityMetadata?.currentTool
     }
 
     var lastAssistantMessageText: String? {
@@ -669,7 +672,10 @@ public extension AgentSession {
     }
 
     var currentCommandPreviewText: String? {
-        codexMetadata?.currentCommandPreview ?? claudeMetadata?.currentToolInputPreview ?? openCodeMetadata?.currentToolInputPreview ?? cursorMetadata?.currentToolInputPreview ?? piMetadata?.currentToolInputPreview ?? antigravityMetadata?.currentToolInputPreview
+        if let preview = codexMetadata?.currentCommandPreview ?? claudeMetadata?.currentToolInputPreview ?? openCodeMetadata?.currentToolInputPreview {
+            return preview
+        }
+        return cursorMetadata?.currentToolInputPreview ?? piMetadata?.currentToolInputPreview ?? antigravityMetadata?.currentToolInputPreview
     }
 }
 
